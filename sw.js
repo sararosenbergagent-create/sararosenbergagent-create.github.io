@@ -1,5 +1,5 @@
 // Service worker de Les quatre jeux. Reseau d'abord, copie gardee pour usage hors ligne.
-const CACHE = "les-quatre-jeux-v2";
+const CACHE = "les-quatre-jeux-v3";
 const FICHIERS = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
